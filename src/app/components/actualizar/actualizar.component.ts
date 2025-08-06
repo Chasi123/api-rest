@@ -1,0 +1,35 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ClientesService } from '../../service/clientes.service';
+import { ActivatedRoute, Router } from '@angular/router';
+
+@Component({
+  selector: 'app-actualizar',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './actualizar.component.html',
+  styleUrl: './actualizar.component.css'
+})
+export class ActualizarComponent {
+  constructor(private servicioCliente: ClientesService,
+    private router: Router, private ruta: ActivatedRoute) { }
+
+  id: string = '';
+  cliente: any = { nombre: '', direccion: '', email: '' }
+
+  ngOnInit(): void {
+    this.ruta.params.subscribe(params => {
+      this.id = params['id']
+        this.servicioCliente.buscarClienteById(this.id).subscribe(cliente => {
+        this.cliente = cliente;
+      })
+    })
+
+  }
+  editar(formulario:any):void{
+    const clienteActualizado={...formulario.value, id:this.id};
+    this.servicioCliente.editarCliente(this.id, clienteActualizado).subscribe(()=>{
+     this.router.navigate(['/clientes']);
+  });
+}
+}

@@ -1,0 +1,29 @@
+<table class="min-w-full table-auto text-left bg-white shadow-md rounded-lg overflow-hidden">
+    <thead class="bg-purple-600 text-white">
+        <tr>
+            <th class="p-4 text-sm font-semibold">Dirección</th>
+            <th class="p-4 text-sm font-semibold">Email</th>
+            <th class="p-4 text-sm font-semibold">Nombre</th>
+            <th class="p-4 text-sm font-semibold text-center" colspan="2">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (clientes of clientes; track $index) {
+        <tr class="border-t border-gray-200 hover:bg-gray-50 transition-all duration-300">
+            <td class="p-4 text-sm text-gray-800">{{clientes.direccion}}</td>
+            <td class="p-4 text-sm text-gray-800">{{clientes.email}}</td>
+            <td class="p-4 text-sm text-gray-800">{{clientes.nombre}}</td>
+            <td class="p-4 text-sm text-center">
+                <button [routerLink]="['/clientes', clientes.id]" class="btn-primary">
+                    Editar
+                </button>
+            </td>
+            <td class="p-4 text-sm text-center">
+                <button (click)="eliminar(clientes.id)" class="btn-danger">
+                    Eliminar
+                </button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

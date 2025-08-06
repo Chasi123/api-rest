@@ -1,0 +1,102 @@
+<form [formGroup]="registroForm" (ngSubmit)="registrar()" action="" class="lg:p-16 p-6">
+    <div class="relative mb-6">
+        <label for="nombre" class="flex  items-center mb-2 text-gray-600 text-sm font-medium">Nombre <svg width="7"
+                height="7" class="ml-1" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M3.11222 6.04545L3.20668 3.94744L1.43679 5.08594L0.894886 4.14134L2.77415 3.18182L0.894886 2.2223L1.43679 1.2777L3.20668 2.41619L3.11222 0.318182H4.19105L4.09659 2.41619L5.86648 1.2777L6.40838 2.2223L4.52912 3.18182L6.40838 4.14134L5.86648 5.08594L4.09659 3.94744L4.19105 6.04545H3.11222Z"
+                    fill="#EF4444" />
+            </svg>
+
+        </label>
+        <input formControlName="nombre" type="text" id="nombre" name="nombre"
+            class="block w-full h-11 px-5 py-2.5 bg-white leading-7 text-base font-normal shadow-xs text-gray-900 bg-transparent border border-gray-300 rounded-full placeholder-gray-400 focus:outline-none "
+            placeholder="Name..." required="">
+        @if (registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched) {
+
+        <span class="text-red-500 text-sm">El nombre es obligatorio</span>
+
+        }
+    </div>
+
+
+    <div class="relative mb-6">
+        <label for="email" class="flex  items-center mb-2 text-gray-600 text-sm font-medium">email <svg width="7"
+                height="7" class="ml-1" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M3.11222 6.04545L3.20668 3.94744L1.43679 5.08594L0.894886 4.14134L2.77415 3.18182L0.894886 2.2223L1.43679 1.2777L3.20668 2.41619L3.11222 0.318182H4.19105L4.09659 2.41619L5.86648 1.2777L6.40838 2.2223L4.52912 3.18182L6.40838 4.14134L5.86648 5.08594L4.09659 3.94744L4.19105 6.04545H3.11222Z"
+                    fill="#EF4444" />
+            </svg>
+        </label>
+        <input formControlName="email" type="text" id="default-search" id="email" name="email"
+            class="block w-full h-11 px-5 py-2.5 bg-white leading-7 text-base font-normal shadow-xs text-gray-900 bg-transparent border border-gray-300 rounded-full placeholder-gray-400 focus:outline-none "
+            placeholder="email" required="">
+        @if (registroForm.get('email')?.invalid && registroForm.get('email')?.touched) {
+        <span class="text-red-500 text-sm">El email es obligatorio</span>
+        }
+    </div>
+
+    <div class="relative mb-6">
+        <label for="profesion" class="flex  items-center mb-2 text-gray-600 text-sm font-medium">profesion <svg
+                width="7" height="7" class="ml-1" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M3.11222 6.04545L3.20668 3.94744L1.43679 5.08594L0.894886 4.14134L2.77415 3.18182L0.894886 2.2223L1.43679 1.2777L3.20668 2.41619L3.11222 0.318182H4.19105L4.09659 2.41619L5.86648 1.2777L6.40838 2.2223L4.52912 3.18182L6.40838 4.14134L5.86648 5.08594L4.09659 3.94744L4.19105 6.04545H3.11222Z"
+                    fill="#EF4444" />
+            </svg>
+        </label>
+        <input formControlName="profesion" type="text" id="default-search" id="profesion" name="profesion"
+            class="block w-full h-11 px-5 py-2.5 bg-white leading-7 text-base font-normal shadow-xs text-gray-900 bg-transparent border border-gray-300 rounded-full placeholder-gray-400 focus:outline-none "
+            placeholder="profesion" required="">
+        @if (registroForm.get('profesion')?.invalid && registroForm.get('profesion')?.touched) {
+        <span class="text-red-500 text-sm">La profesion es obligatorio</span>
+        }
+    </div>
+
+
+    <div class="relative mb-6">
+        <label for="fechaNacimiento" class="flex  items-center mb-2 text-gray-600 text-sm font-medium">fechaNacimiento
+            <svg width="7" height="7" class="ml-1" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M3.11222 6.04545L3.20668 3.94744L1.43679 5.08594L0.894886 4.14134L2.77415 3.18182L0.894886 2.2223L1.43679 1.2777L3.20668 2.41619L3.11222 0.318182H4.19105L4.09659 2.41619L5.86648 1.2777L6.40838 2.2223L4.52912 3.18182L6.40838 4.14134L5.86648 5.08594L4.09659 3.94744L4.19105 6.04545H3.11222Z"
+                    fill="#EF4444" />
+            </svg>
+        </label>
+        <input formControlName="fechaNacimiento" type="date" id="default-search" id="fechaNacimiento"
+            name="fechaNacimiento"
+            class="block w-full h-11 px-5 py-2.5 bg-white leading-7 text-base font-normal shadow-xs text-gray-900 bg-transparent border border-gray-300 rounded-full placeholder-gray-400 focus:outline-none "
+            placeholder="fechaNacimiento." required="">
+        @if (registroForm.get('fechaNacimiento')?.invalid && registroForm.get('fechaNacimiento')?.touched) {
+        <span class="text-red-500 text-sm">La fecha de nacimiento es obligatoria</span>
+        }
+    </div>
+
+    <div class="relative mb-6">
+        <label for="password" class="flex  items-center mb-2 text-gray-600 text-sm font-medium">password <svg width="7"
+                height="7" class="ml-1" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M3.11222 6.04545L3.20668 3.94744L1.43679 5.08594L0.894886 4.14134L2.77415 3.18182L0.894886 2.2223L1.43679 1.2777L3.20668 2.41619L3.11222 0.318182H4.19105L4.09659 2.41619L5.86648 1.2777L6.40838 2.2223L4.52912 3.18182L6.40838 4.14134L5.86648 5.08594L4.09659 3.94744L4.19105 6.04545H3.11222Z"
+                    fill="#EF4444" />
+            </svg>
+        </label>
+        <input formControlName="password" type="text" id="default-search" id="password" name="password"
+            class="block w-full h-11 px-5 py-2.5 bg-white leading-7 text-base font-normal shadow-xs text-gray-900 bg-transparent border border-gray-300 rounded-full placeholder-gray-400 focus:outline-none "
+            placeholder="password" required="">
+        @if (registroForm.get('password')?.invalid && registroForm.get('password')?.touched) {
+        <span class="text-red-500 text-sm">La password es obligatoria</span>
+        }
+    </div>
+
+
+    <button
+        class="w-52 h-12 shadow-sm rounded-full bg-indigo-600 hover:bg-indigo-800 transition-all duration-700 text-white text-base font-semibold leading-7">Guardar
+    </button>
+</form>
+@if (registroForm.get('profesion')?.value) {
+<div class="mt-6 text-base font-semibold text-purple-600 bg-purple-100 p-3 rounded-lg shadow flotando">
+    {{registroForm.get('profesion')?.value | profesion}}
+</div>
+}
+@if (registroForm.get('fechaNacimiento')?.value) {
+<div class="mt-6 text-base font-semibold text-purple-600 bg-purple-100 p-3 rounded-lg shadow flotando">
+    Edad estimada: {{registroForm.get('fechaNacimiento')?.value| edad }} años.
+</div>
+}

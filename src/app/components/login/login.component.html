@@ -1,0 +1,20 @@
+<div>
+    <form (ngSubmit)="login()" class="stackedForm">
+        <ul class="wrapper">
+            <li style="--i:4;">
+                <input [(ngModel)]="usuario" id="usuario" name="usuario" required="" placeholder="Usario" type="text"
+                    class="input" />
+            </li>
+            <li style="--i:3;">
+                <input [(ngModel)]="password" id="password" name="password" required="" placeholder="Contraseña"
+                    class="input" />
+            </li>
+            <button style="--i:1;"><span>Login</span></button>
+        </ul>
+    </form>
+    @if (error) {
+    <div class="error">
+        {{error}}
+    </div>
+    }
+</div>

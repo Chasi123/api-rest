@@ -1,0 +1,62 @@
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #a95ce7;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #a8a0d8;
+}
+
+tr:hover {
+    background-color: #909da5;
+    transition: estilo 0.3s ease-in-out;
+    animation: estilo 0.2s;
+}
+
+img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.border-t {
+    border-top-width: 1px;
+}
+
+.rounded-xl {
+    border-radius: 12px;
+}
+
+.shadow-lg {
+    box-shadow: 0 4px 6px rgba(61, 44, 44, 0.1);
+}
+
+.bg-gray-50 {
+    background-color: #f9fafb;
+}
+img{
+    width: 90px;
+    height: 90px;
+}
+img:hover{
+    animation: estilo ;
+}
+
+@keyframes estilo {
+    0%{
+        transform: translateX(10px);
+        opacity: 50;
+    }
+    
+}
+
